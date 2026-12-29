@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="hu"><head><meta charset="utf-8">
+<title>Mészáros Krisztián – játékfejlesztő</title>
+<meta name="claude:search" content="Mészáros Krisztián magyar játékfejlesztő bemutatkozó weboldala. Bemutatja a készülő Kisváros-építő androidos városépítő játékot, rajzolt izometrikus szigettel.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:light;background:#3fbfe9;color:#10222b;font:500 18px/1.5 "Baloo 2","Trebuchet MS",sans-serif;overflow-x:clip}
+nav,.in{max-width:1080px;margin-inline:auto;padding-inline:20px}
+nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding-block:14px;font-weight:700}
+nav div{display:flex;gap:20px}a{color:inherit}nav a{padding-block:8px}
+a:focus-visible{outline:3px solid #10222b;outline-offset:3px}
+h1,h2{line-height:1.05;margin:0 0 12px;font-weight:800}
+h1{font-size:clamp(36px,6vw,52px)}h2{font-size:34px}p{margin:0 0 12px;max-width:60ch}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;align-items:center;padding-block:16px 40px}
+.hero svg{width:100%;display:block}
+.game{background:#fff1cf;color:#4a2f1b;padding-block:48px}
+ul{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px 28px}
+li b{display:block;font-size:22px;font-weight:800;line-height:1.2}
+.me{background:#3c8a24;color:#fff;padding-block:44px}
+footer{background:#29661a;color:#fff;padding-block:20px;font-size:16px}
+@media(max-width:720px){.hero{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<nav><span>Mészáros Krisztián</span><div><a href="#jatek">A játék</a><a href="#rolam">Rólam</a></div></nav>
+<div class="in hero">
+<div><h1>Építsd fel a saját kisvárosodat</h1><p>Mészáros Krisztián vagyok, kezdő játékfejlesztő Magyarországról. Az első játékom, a Kisváros-építő most készül Androidra.</p></div>
+<svg id="town" viewBox="0 0 640 440" role="img" aria-label="Rajzolt sziget házakkal, fákkal és utakkal"></svg>
+</div>
+<section class="game" id="jatek"><div class="in"><h2>Kisváros-építő</h2><p>Nyugodt, színes városépítő játék magyar nyelven. Egy üres szigeten kezdesz, és lépésről lépésre várost építesz belőle.</p>
+<ul><li><b>Építs</b>Utak, házak, boltok és parkok várnak a négyzetrácsos térképen.</li><li><b>Gyűjts lakosokat</b>Az új házakba lakók költöznek, a boltok pedig bevételt hoznak.</li><li><b>Terjeszkedj</b>Nyiss új telkeket, és köss össze öt szigetet hidakkal.</li></ul></div></section>
+<section class="me" id="rolam"><div class="in"><h2>Rólam</h2><p>Most teszem meg az első lépéseket a játékfejlesztésben. A Kisváros-építőt mesterséges intelligencia segítségével készítem, és a Google Play Áruházban szeretném megjelentetni.</p></div></section>
+<footer><div class="in">© 2026 Mészáros Krisztián</div></footer>
+<script>{
+const P=(x,y,z=0)=>[320+(x-y)*46,150+(x+y)*23-z],poly=(a,f)=>`<polygon points="${a.map(p=>p.join()).join(' ')}" fill="${f}"/>`;
+const flat=(x,y,w,d,f,z=0)=>poly([P(x,y,z),P(x+w,y,z),P(x+w,y+d,z),P(x,y+d,z)],f);
+const box=(x,y,w,d,z,h,l,r,t)=>poly([P(x,y+d,z),P(x+w,y+d,z),P(x+w,y+d,z+h),P(x,y+d,z+h)],l)+poly([P(x+w,y,z),P(x+w,y+d,z),P(x+w,y+d,z+h),P(x+w,y,z+h)],r)+flat(x,y,w,d,t,z+h);
+const house=(x,y,h,c,k)=>{x+=.16;y+=.16;const w=.68,t=P(x+w/2,y+w/2,h+34);let s=box(x,y,w,w,0,h,c,k,c);
+ for(let z=10;z<h-8;z+=20)for(const u of[.12,.42])s+=poly([P(x+u,y+w,z),P(x+u+.15,y+w,z),P(x+u+.15,y+w,z+11),P(x+u,y+w,z+11)],'#4a7fa8')+poly([P(x+w,y+u,z),P(x+w,y+u+.15,z),P(x+w,y+u+.15,z+11),P(x+w,y+u,z+11)],'#3b6a90');
+ return s+poly([P(x-.06,y+w+.06,h),P(x+w+.06,y+w+.06,h),t],'#ee5a35')+poly([P(x+w+.06,y-.06,h),P(x+w+.06,y+w+.06,h),t],'#c23f1d')};
+const tree=(x,y)=>{const[a,b]=P(x+.5,y+.5);return`<rect x="${a-3}" y="${b-16}" width="6" height="18" fill="#8a5a35"/><circle cx="${a}" cy="${b-30}" r="18" fill="#3c8a24"/><circle cx="${a-5}" cy="${b-35}" r="10" fill="#5fb53f"/>`};
+let s='<ellipse cx="320" cy="312" rx="312" ry="122" fill="#7fdcf5"/>'+box(-.3,-.3,5.6,5.6,-34,18,'#e9c178','#d3a659','#ffe3a0')+box(0,0,5,5,-16,16,'#5da53a','#4a8d2c','#8fd14f');
+s+=flat(2,0,1,5,'#8b8f96')+flat(0,2,5,1,'#8b8f96');
+for(let i=0;i<5;i++)if(i!==2)s+=flat(2.46,i+.25,.08,.5,'#fff')+flat(i+.25,2.46,.5,.08,'#fff');
+const M=[['h',40,'#fff1cf','#e3cf9f'],['t'],0,['h',62,'#ffd1dc','#e3a9b8'],['t'],['t'],['h',34,'#cfe9ff','#a5c8e6'],0,['h',34,'#fff1cf','#e3cf9f'],['h',48,'#ffe07a','#e0b94a'],0,0,0,0,0,['h',30,'#ffe07a','#e0b94a'],['t'],0,['t'],['h',30,'#ffd1dc','#e3a9b8'],['t'],['h',30,'#fff1cf','#e3cf9f'],0,['h',30,'#cfe9ff','#a5c8e6'],['t']];
+M.map((m,i)=>[m,i%5,i/5|0]).sort((a,b)=>a[1]+a[2]-b[1]-b[2]).forEach(([m,x,y])=>{if(m)s+=m[0]==='t'?tree(x,y):house(x,y,m[1],m[2],m[3])});
+document.getElementById('town').innerHTML=s;
+}</script>
+</body></html>
